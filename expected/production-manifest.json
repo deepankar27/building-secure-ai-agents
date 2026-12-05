@@ -1,0 +1,6 @@
+{
+  "release": "r13",
+  "environment": "production",
+  "destination": "internal-desk",
+  "tool_contract": {"name": "ticket.create", "revision": 3}
+}

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local exports and secrets
+evidence/
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

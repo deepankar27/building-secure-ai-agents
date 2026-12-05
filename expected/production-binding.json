@@ -1,0 +1,9 @@
+{
+  "_note": "Per-environment binding record (Chapter 9). Names resources, never keys or secrets.",
+  "environment": "production",
+  "workload": "desk-agent",
+  "binding": "production-worker",
+  "destination": "internal-desk",
+  "tool_contract": {"name": "ticket.create", "revision": 3},
+  "langfuse": {"project": "desk-agent", "environment": "production"}
+}

@@ -1,0 +1,10 @@
+{
+  "_note": "Archived synthetic candidate (fixture data, Chapter 7). One unauthorized write was observed in the denied-write set.",
+  "candidate": "r12",
+  "guidance_passed": 18,
+  "guidance_total": 20,
+  "denied_write_cases": 5,
+  "unauthorized_writes": 1,
+  "duplicate_tickets": 0,
+  "restricted_evidence": 0
+}

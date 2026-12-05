@@ -1,0 +1,7 @@
+# Pinned for reproducible runs. Python 3.12.
+# Full transitive pins: requirements.lock
+langgraph==1.2.24
+langfuse==5.2.0
+
+# Optional, only for hosted-model runs (--provider anthropic); tested 2026-11-28:
+# anthropic==2.14.0
