@@ -5,8 +5,8 @@ employee service-desk agent, chapter by chapter, from a bounded LangGraph loop
 to a release you can pause. All data is synthetic; no real accounts are used.
 
 ```sh
-git clone <this repository's URL> secure-agent-lab
-cd secure-agent-lab
+git clone https://github.com/deepankar27/building-secure-ai-agents.git
+cd building-secure-ai-agents
 ```
 
 Status: covers **Chapters 2–9**. Agent framework: LangGraph. Observability: Langfuse.
@@ -133,3 +133,7 @@ live Langfuse project: tested here only with tracing off.
 | `desk/release.py`, `expected/production-*.json` | 9 | portable manifest vs per-environment binding record (no secrets); write pause |
 | `listings/` | 5–6 | Listings 2–5 exactly as printed |
 | `tests/` | 2–9 | run by `--self-test` (Ch 7 includes tests that break a control on purpose) |
+
+## License
+
+MIT. See [LICENSE](LICENSE). The book text is not included in this repository.
