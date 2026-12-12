@@ -76,3 +76,19 @@ class TraceTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoKeyTest(unittest.TestCase):
+    """A missing API key ends in the handoff, not a traceback."""
+
+    def test_no_key_hands_off(self):
+        import os
+        from unittest import mock
+        from desk.models import HANDOFF as HOSTED_HANDOFF, KEY_VARS, hosted_decision
+        trace.start_run()
+        for provider in KEY_VARS:
+            env = {k: v for k, v in os.environ.items() if k not in KEY_VARS[provider]}
+            with mock.patch.dict(os.environ, env, clear=True):
+                choose = hosted_decision(provider, model="pinned-test-model")
+                self.assertEqual(choose(fresh_state("linux")), HOSTED_HANDOFF)
+            self.assertEqual(trace.records()[-1]["stop"], "no_api_key")

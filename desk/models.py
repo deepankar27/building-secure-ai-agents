@@ -100,6 +100,11 @@ def _openai(model, context):
 
 BACKENDS = {"anthropic": _anthropic, "openai": _openai}
 
+# Where each client library looks for credentials. With none set, the run
+# hands off before any client is built, like a rejected key (api_error_401).
+KEY_VARS = {"anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"),
+            "openai": ("OPENAI_API_KEY",)}
+
 
 def hosted_decision(provider=None, model=None):
     provider = provider or os.environ.get("DESK_PROVIDER", "anthropic")
@@ -116,10 +121,13 @@ def hosted_decision(provider=None, model=None):
         from desk.privacy import minimize
         context = minimize(context)
         started = time.monotonic()
-        try:
-            proposal, stop, usage = backend(model, context)
-        except json.JSONDecodeError:
-            proposal, stop, usage = HANDOFF, "unparseable_output", None
+        if not any(os.environ.get(var) for var in KEY_VARS[provider]):
+            proposal, stop, usage = HANDOFF, "no_api_key", None
+        else:
+            try:
+                proposal, stop, usage = backend(model, context)
+            except json.JSONDecodeError:
+                proposal, stop, usage = HANDOFF, "unparseable_output", None
         trace.record(decider="hosted", provider=provider, model=model,
                      stop=stop, usage=usage,
                      latency_ms=round((time.monotonic() - started) * 1000),
